@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ "Edit member" if member and member.id is defined else "Add member" }}{% endblock %}
+{% block content %}
+<h1>{{ "Edit member" if member and member.id is defined else "Add member" }}</h1>
+<div class="form-card">
+                         {% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
+                         <form method="post">
+                                                  <label for="name">Full name</label>
+                                                  <input id="name" name="name"
+                                                                           value="{{ member.name if member else '' }}"
+                                                                           required>
+                                                  <label for="email">Email</label>
+                                                  <input id="email" name="email" type="email"
+                                                                           value="{{ member.email if member else '' }}"
+                                                                           required>
+                                                  <label for="phone">Phone (optional)</label>
+                                                  <input id="phone" name="phone"
+                                                                           value="{{ (member.phone or '') if member else '' }}">
+                                                  <p style="margin-top:1.2rem; display:flex; gap:.5rem;">
+                                                                           <button class="btn" type="submit">Save
+                                                                                                    member</button>
+                                                                           <a class="btn light"
+                                                                                                    href="/members">Cancel</a>
+                                                  </p>
+                         </form>
+</div>
+{% endblock %}

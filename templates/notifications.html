@@ -1,0 +1,113 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="notification-page">
+
+    <div class="notification-header">
+        <div>
+            <h1>🔔 Notifications</h1>
+            <p>Library alerts and book return reminders</p>
+        </div>
+
+        <form method="POST"
+              action="/notifications/read-all">
+
+            <button type="submit" class="read-all-btn">
+                ✓ Mark All as Read
+            </button>
+
+        </form>
+    </div>
+
+    <div class="notification-summary">
+
+        <div class="summary-card">
+            <h3>{{ notifications|length }}</h3>
+            <p>Total Notifications</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>{{ unread_count }}</h3>
+            <p>Unread Notifications</p>
+        </div>
+
+    </div>
+
+    <div class="notification-list">
+
+        {% for notification in notifications %}
+
+        <div class="notification-card
+            {{ notification.notification_type }}
+            {% if notification.is_read %}read{% endif %}">
+
+            <div class="notification-icon">
+
+                {% if notification.notification_type == "overdue" %}
+                    ⚠️
+                {% elif notification.notification_type == "reminder" %}
+                    ⏰
+                {% else %}
+                    🔔
+                {% endif %}
+
+            </div>
+
+            <div class="notification-details">
+
+                <h3>{{ notification.title }}</h3>
+
+                <p>{{ notification.message }}</p>
+
+                <small>
+                    {{ notification.created_at.strftime('%d-%m-%Y %I:%M %p') }}
+                </small>
+
+            </div>
+
+            <div class="notification-action">
+
+                {% if not notification.is_read %}
+
+                <form method="POST"
+                      action="/notifications/{{ notification.id }}/read">
+
+                    <button type="submit" class="read-btn">
+                        Mark Read
+                    </button>
+
+                </form>
+
+                {% else %}
+
+                <span class="read-label">
+                    ✓ Read
+                </span>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-notifications">
+
+            <div>🔕</div>
+
+            <h2>No Notifications</h2>
+
+            <p>You are all caught up. No new library alerts.</p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

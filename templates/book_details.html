@@ -1,0 +1,154 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ book.title }} | Book Details{% endblock %}
+
+{% block content %}
+
+<style>
+.book-details {
+    max-width: 1000px;
+    margin: 35px auto;
+    padding: 25px;
+    color: white;
+}
+
+.back-btn {
+    display: inline-block;
+    background: #e9ad42;
+    color: #142033;
+    padding: 10px 18px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.details-card {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 35px;
+    background: #171f31;
+    border: 1px solid #29364d;
+    border-radius: 16px;
+    padding: 30px;
+}
+
+.book-cover {
+    width: 100%;
+    max-height: 420px;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.book-info h1 {
+    font-size: 32px;
+    margin: 10px 0;
+}
+
+.author {
+    color: #e9ad42;
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.detail-item {
+    padding: 14px 0;
+    border-bottom: 1px solid #344056;
+    color: #d3dbea;
+}
+
+.detail-item strong {
+    color: white;
+}
+
+.status {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 20px;
+    background: #245b43;
+    color: #a8f0c5;
+}
+
+@media(max-width: 700px) {
+    .details-card {
+        grid-template-columns: 1fr;
+    }
+
+    .book-cover {
+        max-width: 250px;
+    }
+}
+</style>
+
+<div class="book-details">
+
+    <a href="/books" class="back-btn">
+        ← Back to Books
+    </a>
+
+    <div class="details-card">
+
+        <div>
+            {% if book.image_url %}
+                <img src="{{ book.image_url }}"
+                     alt="{{ book.title }}"
+                     class="book-cover">
+            {% else %}
+                <div class="book-cover">
+                    📚 No Cover Image Available
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="book-info">
+
+            <h1>{{ book.title }}</h1>
+
+            <p class="author">
+                By {{ book.author }}
+            </p>
+
+            <h2>Book Information</h2>
+
+            <div class="detail-item">
+                <strong>Book ID:</strong> {{ book.id }}
+            </div>
+
+            <div class="detail-item">
+                <strong>Book Title:</strong> {{ book.title }}
+            </div>
+
+            <div class="detail-item">
+                <strong>Author:</strong> {{ book.author }}
+            </div>
+
+            <div class="detail-item">
+                <strong>Total Copies:</strong> {{ book.copies }}
+            </div>
+
+            <div class="detail-item">
+                <strong>Available Copies:</strong> {{ book.available }}
+            </div>
+
+            <div class="detail-item">
+                <strong>Currently Borrowed:</strong> {{ book.on_loan }}
+            </div>
+
+            <div class="detail-item">
+                <strong>Status:</strong>
+
+                {% if book.available > 0 %}
+                    <span class="status">Available</span>
+                {% else %}
+                    <span class="status">Currently Unavailable</span>
+                {% endif %}
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

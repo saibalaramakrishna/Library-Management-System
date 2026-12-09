@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ "Edit book" if book and book.id is defined else "Add book" }}{% endblock %}
+{% block content %}
+<h1>{{ "Edit book" if book and book.id is defined else "Add book" }}</h1>
+<div class="form-card">
+  {% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
+  <form method="post">
+    <label for="title">Title</label>
+    <input id="title" name="title" value="{{ book.title if book else '' }}" required>
+    <label for="author">Author</label>
+    <input id="author" name="author" value="{{ book.author if book else '' }}" required>
+    <label for="image_url">Cover image URL (optional)</label>
+    <input id="image_url" name="image_url" type="url" placeholder="https://example.com/cover.jpg"
+           value="{{ (book.image_url or '') if book else '' }}">
+    <label for="copies">Copies</label>
+    <input id="copies" name="copies" type="number" min="1" value="{{ book.copies if book else 1 }}" required>
+    <p style="margin-top:1.2rem; display:flex; gap:.5rem;">
+      <button class="btn" type="submit">Save book</button>
+      <a class="btn light" href="/books">Cancel</a>
+    </p>
+  </form>
+</div>
+{% endblock %}

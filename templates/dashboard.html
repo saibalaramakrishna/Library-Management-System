@@ -1,0 +1,833 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet"
+href="{{ url_for('static', path='style.css') }}">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Library | Dashboard Analytics</title>
+
+<style>
+
+/* ================= GLOBAL ================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #0e1320;
+    color: #f1f5f9;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ================= LAYOUT ================= */
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar {
+    width: 245px;
+    background: #111a2b;
+    border-right: 1px solid #263247;
+    padding: 28px 18px;
+    flex-shrink: 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 22px;
+    font-weight: 800;
+    color: #ffc857;
+    margin-bottom: 42px;
+}
+
+.logo-icon {
+    background: #253d62;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.menu-title {
+    color: #718096;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin: 22px 12px 12px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    margin-bottom: 8px;
+    color: #a9b6c9;
+    border-radius: 9px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #243d65;
+    color: #ffffff;
+}
+
+.nav-link.active {
+    border-left: 3px solid #5b8def;
+}
+
+.nav-icon {
+    font-size: 18px;
+}
+
+/* ================= MAIN ================= */
+
+.main {
+    flex: 1;
+    min-width: 0;
+    padding: 32px;
+}
+
+/* ================= HEADER ================= */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+.header h1 {
+    font-size: 27px;
+    font-weight: 750;
+    margin-bottom: 7px;
+}
+
+.header p {
+    color: #8795a9;
+    font-size: 14px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.admin {
+    background: #1b293d;
+    border: 1px solid #34445c;
+    padding: 11px 17px;
+    border-radius: 10px;
+    font-size: 13px;
+    color: #dbeafe;
+}
+
+.date {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+/* ================= STAT CARDS ================= */
+
+.stats {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(190px, 1fr));
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.card {
+    background: #171f31;
+    border: 1px solid #28364d;
+    padding: 23px;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #5b8def;
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-label {
+    font-size: 13px;
+    color: #9aa9bd;
+}
+
+.card-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    font-size: 21px;
+}
+
+.card h2 {
+    font-size: 32px;
+    margin-top: 20px;
+    font-weight: 750;
+}
+
+.card small {
+    display: block;
+    color: #7e8ba0;
+    margin-top: 8px;
+    font-size: 12px;
+}
+
+.blue { color: #60a5fa; }
+.purple { color: #a78bfa; }
+.green { color: #4ade80; }
+.yellow { color: #ffc857; }
+.red { color: #fb7185; }
+
+.bg-blue { background: #1c3455; }
+.bg-purple { background: #332952; }
+.bg-green { background: #1d3d34; }
+.bg-yellow { background: #413822; }
+.bg-red { background: #482a37; }
+
+/* ================= PANELS ================= */
+
+.analytics {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 22px;
+    margin-bottom: 25px;
+}
+
+.panel {
+    background: #171f31;
+    border: 1px solid #28364d;
+    padding: 25px;
+    border-radius: 15px;
+    min-width: 0;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 26px;
+}
+
+.panel-heading h3 {
+    font-size: 17px;
+}
+
+.panel-heading span {
+    color: #8292a8;
+    font-size: 12px;
+}
+
+/* ================= BAR CHART ================= */
+
+.bar-row {
+    margin-bottom: 23px;
+}
+
+.bar-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: #cbd5e1;
+}
+
+.bar-bg {
+    height: 10px;
+    background: #2a3549;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    background: linear-gradient(
+        90deg, #477edc, #8b5cf6
+    );
+    border-radius: 20px;
+}
+
+/* ================= SUMMARY ================= */
+
+.summary-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 16px 0;
+    border-bottom: 1px solid #2a3549;
+    font-size: 13px;
+}
+
+.summary-row:last-child {
+    border-bottom: none;
+}
+
+.summary-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #b8c5d7;
+}
+
+.dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+/* ================= TABLE ================= */
+
+.table-panel {
+    margin-top: 25px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 450px;
+}
+
+th {
+    text-align: left;
+    padding: 15px 13px;
+    color: #8292a8;
+    font-size: 12px;
+    font-weight: 600;
+    border-bottom: 1px solid #334155;
+}
+
+td {
+    padding: 17px 13px;
+    font-size: 13px;
+    color: #d4deeb;
+    border-bottom: 1px solid #273449;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:hover td {
+    background: #1c293e;
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.issued {
+    background: #193c32;
+    color: #4ade80;
+}
+
+.returned {
+    background: #263750;
+    color: #93c5fd;
+}
+
+.empty {
+    text-align: center;
+    color: #8292a8;
+    padding: 25px;
+}
+
+/* ================= FOOTER ================= */
+
+.footer {
+    text-align: center;
+    padding: 25px 10px;
+    color: #718096;
+    font-size: 12px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width: 1000px) {
+
+    .analytics {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        width: 200px;
+    }
+
+    .main {
+        padding: 23px;
+    }
+}
+
+@media(max-width: 650px) {
+
+    .layout {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 15px;
+        border-right: none;
+        border-bottom: 1px solid #263247;
+    }
+
+    .logo {
+        margin-bottom: 15px;
+    }
+
+    .menu-title {
+        display: none;
+    }
+
+    .sidebar nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .nav-link {
+        padding: 9px;
+        margin: 0;
+        font-size: 12px;
+    }
+
+    .main {
+        padding: 18px;
+    }
+
+    .header h1 {
+        font-size: 22px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    .card h2 {
+        font-size: 25px;
+    }
+
+    .header-right {
+        flex-wrap: wrap;
+    }
+}
+
+.home-btn {
+    display: inline-block;
+    padding: 10px 18px;
+    background: #e9ad42;
+    color: #142033;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.home-btn:hover {
+    background: #f5c45e;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span class="logo-icon">📚</span>
+            <span>LIBRARY</span>
+        </div>
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <nav>
+
+            <a href="/" class="home-btn">
+                🏠 Back to Home</a>
+
+            <a href="/dashboard" class="nav-link active">
+                <span class="nav-icon">▦</span>
+                Dashboard
+            </a>
+
+            <a href="/books" class="nav-link">
+                <span class="nav-icon">📖</span>
+                Books
+            </a>
+
+            <a href="/members" class="nav-link">
+                <span class="nav-icon">👥</span>
+                Members
+            </a>
+
+            <a href="/borrowings" class="nav-link">
+                <span class="nav-icon">📋</span>
+                Borrowings
+            </a>
+            <a href="/notifications" class="nav-link">
+                <span class="nav-icon">🔔</span>
+                Notifications
+                {% if unread_count > 0 %}
+                    <span class="badge">{{ unread_count }}</span>
+                {% endif %}
+            </a>
+
+        </nav>
+
+        <div class="menu-title">ACCOUNT</div>
+
+        <nav>
+            <a href="/books" class="nav-link">
+                <span class="nav-icon">⚙️</span>
+                Manage Library
+            </a>
+        </nav>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <!-- HEADER -->
+
+        <header class="header">
+
+            <div>
+                <h1>Dashboard Overview</h1>
+                <p>Welcome back! Here's your library performance.</p>
+            </div>
+
+            <div class="header-right">
+                <span class="date">LIBRARY ANALYTICS</span>
+                <div class="admin">👤 Administrator</div>
+            </div>
+
+        </header>
+
+        <!-- STATISTICS -->
+
+        <section class="stats">
+
+            <div class="card">
+
+                <div class="card-top">
+                    <span class="card-label">Total Books</span>
+                    <span class="card-icon bg-blue">📚</span>
+                </div>
+
+                <h2 class="blue">{{ total_books }}</h2>
+                <small>Books registered in library</small>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-top">
+                    <span class="card-label">Total Members</span>
+                    <span class="card-icon bg-purple">👥</span>
+                </div>
+
+                <h2 class="purple">{{ total_members }}</h2>
+                <small>Registered library members</small>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-top">
+                    <span class="card-label">Currently Issued</span>
+                    <span class="card-icon bg-green">📖</span>
+                </div>
+
+                <h2 class="green">{{ issued_books }}</h2>
+                <small>Books currently borrowed</small>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-top">
+                    <span class="card-label">Returned Books</span>
+                    <span class="card-icon bg-yellow">✔</span>
+                </div>
+
+                <h2 class="yellow">{{ returned_books }}</h2>
+                <small>Completed returns</small>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-top">
+                    <span class="card-label">Overdue Books</span>
+                    <span class="card-icon bg-red">⏰</span>
+                </div>
+
+                <h2 class="red">{{ overdue_books }}</h2>
+                <small>Past their due date</small>
+
+            </div>
+
+        </section>
+
+        <!-- ANALYTICS -->
+
+        <section class="analytics">
+
+            <!-- MOST BORROWED BOOKS -->
+
+            <div class="panel">
+
+                <div class="panel-heading">
+                    <h3>📊 Most Borrowed Books</h3>
+                    <span>Top 5</span>
+                </div>
+
+                {% if top_books %}
+
+                    {% for book in top_books %}
+
+                        <div class="bar-row">
+
+                            <div class="bar-info">
+                                <span>Book ID #{{ book.book_id }}</span>
+                                <strong>{{ book.borrow_count }}</strong>
+                            </div>
+
+                            <div class="bar-bg">
+
+                                <div class="bar-fill"
+                                     style="width: {{ book.percentage }}%;">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="empty">
+                        No borrowing statistics available.
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+            <!-- LIBRARY SUMMARY -->
+
+            <div class="panel">
+
+                <div class="panel-heading">
+                    <h3>📈 Library Summary</h3>
+                    <span>Current records</span>
+                </div>
+
+                <div class="summary-row">
+
+                    <div class="summary-label">
+                        <span class="dot"
+                              style="background:#4ade80;"></span>
+                        Currently Issued
+                    </div>
+
+                    <strong>{{ issued_books }}</strong>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <div class="summary-label">
+                        <span class="dot"
+                              style="background:#60a5fa;"></span>
+                        Returned Books
+                    </div>
+
+                    <strong>{{ returned_books }}</strong>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <div class="summary-label">
+                        <span class="dot"
+                              style="background:#fb7185;"></span>
+                        Overdue Books
+                    </div>
+
+                    <strong>{{ overdue_books }}</strong>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <div class="summary-label">
+                        <span class="dot"
+                              style="background:#a78bfa;"></span>
+                        Total Members
+                    </div>
+
+                    <strong>{{ total_members }}</strong>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <div class="summary-label">
+                        <span class="dot"
+                              style="background:#ffc857;"></span>
+                        Total Books
+                    </div>
+
+                    <strong>{{ total_books }}</strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- RECENT BORROWING ACTIVITY -->
+
+        <section class="panel table-panel">
+
+            <div class="panel-heading">
+
+                <h3>📋 Recent Borrowing Activity</h3>
+
+                <span>Latest 5 records</span>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Borrowing ID</th>
+                            <th>Book ID</th>
+                            <th>Borrowing Status</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for loan in recent_borrowings %}
+
+                            <tr>
+
+                                <td>#{{ loan.id }}</td>
+
+                                <td>Book #{{ loan.book_id }}</td>
+
+                                <td>
+
+                                    {% if loan.returned_at is none %}
+
+                                        <span class="status issued">
+                                            Currently Issued
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="status returned">
+                                            Returned
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                            </tr>
+
+                        {% else %}
+
+                            <tr>
+                                <td colspan="3" class="empty">
+                                    No borrowing records found.
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+
+            © 2026 Library Management System.
+            All Rights Reserved.
+
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

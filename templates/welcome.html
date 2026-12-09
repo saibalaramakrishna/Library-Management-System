@@ -1,0 +1,221 @@
+
+{% extends "base.html" %}
+
+{% block title %}Welcome | Library Management{% endblock %}
+
+{% block content %}
+
+<style>
+    .welcome-page {
+        padding: 35px 20px;
+        color: white;
+    }
+
+    .hero {
+        min-height: 430px;
+        padding: 65px 45px;
+        border-radius: 20px;
+        background:
+            linear-gradient(120deg,
+            rgba(8, 15, 30, 0.96),
+            rgba(19, 39, 65, 0.88)),
+            url("https://images.unsplash.com/photo-1507842217343-583bb7270b66");
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+    }
+
+    .hero-content {
+        max-width: 650px;
+    }
+
+    .hero-tag {
+        color: #f5c45e;
+        font-weight: bold;
+        letter-spacing: 3px;
+        font-size: 13px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+        margin: 20px 0;
+        line-height: 1.2;
+    }
+
+    .hero p {
+        color: #d3dbea;
+        font-size: 17px;
+        line-height: 1.8;
+    }
+
+    .welcome-buttons {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-top: 30px;
+    }
+
+    .welcome-btn {
+        display: inline-block;
+        padding: 13px 24px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: bold;
+        background: #e9ad42;
+        color: #142033;
+    }
+
+    .welcome-btn.secondary {
+        background: transparent;
+        border: 1px solid white;
+        color: white;
+    }
+
+    .section-title {
+        margin: 40px 0 20px;
+        font-size: 25px;
+    }
+
+    .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+
+    .feature-card {
+        background: #171f31;
+        border: 1px solid #29364d;
+        border-radius: 14px;
+        padding: 25px;
+        transition: 0.3s;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-5px);
+        border-color: #e9ad42;
+    }
+
+    .feature-icon {
+        font-size: 35px;
+        margin-bottom: 15px;
+    }
+
+    .feature-card h3 {
+        color: #f5c45e;
+        margin-bottom: 10px;
+    }
+
+    .feature-card p {
+        color: #b9c4d5;
+        line-height: 1.6;
+    }
+
+    .feature-card a {
+        display: inline-block;
+        margin-top: 15px;
+        color: #f5c45e;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .welcome-footer {
+        text-align: center;
+        color: #9ba8bc;
+        margin-top: 45px;
+        padding: 20px;
+    }
+
+    @media (max-width: 750px) {
+        .hero {
+            padding: 40px 25px;
+        }
+
+        .hero h1 {
+            font-size: 34px;
+        }
+
+        .feature-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="welcome-page">
+
+    <section class="hero">
+        <div class="hero-content">
+
+            <div class="hero-tag">
+                YOUR DIGITAL LIBRARY
+            </div>
+
+            <h1>
+                Welcome to Knowledge Library 📚
+            </h1>
+
+            <p>
+                Discover new books, explore knowledge,
+                and make reading a part of your everyday life.
+                Your journey of learning starts here!
+            </p>
+
+            <div class="welcome-buttons">
+                <a href="/books" class="welcome-btn">
+                    Explore Books →
+                </a>
+
+                <a href="/dashboard" class="welcome-btn secondary">
+                    Go to Dashboard
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <h2 class="section-title">
+        Explore Our Library
+    </h2>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon">📚</div>
+            <h3>Books Collection</h3>
+            <p>
+                Explore available books and discover
+                your next favourite read.
+            </p>
+            <a href="/books">Explore Books →</a>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">👥</div>
+            <h3>Our Members</h3>
+            <p>
+                Manage library members and
+                view their information.
+            </p>
+            <a href="/members">View Members →</a>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📖</div>
+            <h3>Borrowing Section</h3>
+            <p>
+                Manage issued books, returned books
+                and borrowing records.
+            </p>
+            <a href="/borrowings">View Borrowings →</a>
+        </div>
+
+    </div>
+
+    <div class="welcome-footer">
+        <p>📚 Library Management System</p>
+        <p>Read More. Learn More. Grow More.</p>
+    </div>
+
+</div>
+
+{% endblock %}

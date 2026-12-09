@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Members{% endblock %}
+{% block content %}
+<h1>Members</h1>
+{% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
+<div class="bar"><a class="btn" href="/members/new">Add member</a></div>
+<div class="card">
+                         {% if members %}
+                         <table>
+                                                  <tr>
+                                                                           <th>Name</th>
+                                                                           <th>Email</th>
+                                                                           <th>Phone</th>
+                                                                           <th>Books on loan</th>
+                                                                           <th></th>
+                                                  </tr>
+                                                  {% for m in members %}
+                                                  <tr>
+                                                                           <td>{{ m.name }}</td>
+                                                                           <td>{{ m.email }}</td>
+                                                                           <td>{{ m.phone or "—" }}</td>
+                                                                           <td>{{ m.on_loan }}</td>
+                                                                           <td class="actions">
+                                                                                                    <a class="btn light"
+                                                                                                                             href="/members/{{ m.id }}/edit">Edit</a>
+                                                                                                    <form method="post" action="/members/{{ m.id }}/delete"
+                                                                                                                             onsubmit="return confirm('Delete this member?')">
+                                                                                                                             <button class="btn danger"
+                                                                                                                                                      type="submit">Delete</button>
+                                                                                                    </form>
+                                                                           </td>
+                                                  </tr>
+                                                  {% endfor %}
+                         </table>
+                         {% else %}
+                         <p class="empty">No members yet. Add your first member.</p>
+                         {% endif %}
+</div>
+{% endblock %}
