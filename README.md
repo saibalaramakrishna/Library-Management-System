@@ -169,8 +169,6 @@ Through this project, I gained practical experience in:
 
 ## 👨‍💻 Author
 
-**Your Name**
-
 GitHub: https://github.com/saibalaramakrishna
 
 ## 📜 License
